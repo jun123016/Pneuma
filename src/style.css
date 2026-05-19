@@ -1,0 +1,484 @@
+:root {
+  color: hsl(222.2 84% 4.9%);
+  background: hsl(0 0% 100%);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(hsl(210 40% 98% / 0.86), hsl(210 40% 98% / 0.86)),
+    radial-gradient(circle at top, hsl(217 91% 60% / 0.08), transparent 34rem);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.hero-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.hero-panel,
+.card {
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 12px;
+  background: hsl(0 0% 100%);
+  box-shadow: 0 1px 2px hsl(222.2 84% 4.9% / 0.04);
+}
+
+.hero-panel {
+  padding: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 10px;
+  color: hsl(222.2 84% 4.9%);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: hsl(222.2 84% 4.9%);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.hero-copy {
+  max-width: 760px;
+  margin: 0;
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.privacy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 10px;
+  padding: 16px;
+  background: hsl(210 40% 98%);
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.privacy-card strong {
+  color: hsl(222.2 84% 4.9%);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.7fr);
+  gap: 16px;
+}
+
+.card {
+  padding: 20px;
+}
+
+.control-card {
+  grid-row: span 4;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: hsl(222.2 47.4% 11.2%);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 8px;
+  outline: none;
+  background: hsl(0 0% 100%);
+  color: hsl(222.2 84% 4.9%);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input {
+  height: 40px;
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.7;
+}
+
+input:focus,
+textarea:focus {
+  border-color: hsl(222.2 84% 4.9%);
+  box-shadow: 0 0 0 2px hsl(222.2 84% 4.9% / 0.12);
+}
+
+.mode-switch,
+.language-switch {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: 10px;
+  background: hsl(210 40% 96.1%);
+}
+
+.mode-switch {
+  grid-template-columns: 1fr 1fr;
+}
+
+.language-switch {
+  grid-template-columns: 1fr 1fr;
+}
+
+.mode-switch button,
+.language-switch button,
+.actions button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mode-switch button,
+.language-switch button {
+  background: transparent;
+  color: hsl(215.4 16.3% 46.9%);
+}
+
+.mode-switch button.active,
+.language-switch button.active {
+  border-color: hsl(214.3 31.8% 91.4%);
+  background: hsl(0 0% 100%);
+  color: hsl(222.2 47.4% 11.2%);
+  box-shadow: 0 1px 2px hsl(222.2 84% 4.9% / 0.06);
+}
+
+.target-text {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+code {
+  display: block;
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 8px;
+  padding: 12px;
+  background: hsl(210 40% 98%);
+  color: hsl(222.2 47.4% 11.2%);
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.actions button {
+  background: hsl(222.2 47.4% 11.2%);
+  color: hsl(210 40% 98%);
+}
+
+.actions button:hover {
+  background: hsl(222.2 47.4% 11.2% / 0.92);
+}
+
+.actions button.secondary {
+  border-color: hsl(214.3 31.8% 91.4%);
+  background: hsl(0 0% 100%);
+  color: hsl(222.2 47.4% 11.2%);
+}
+
+.actions button.secondary:hover {
+  background: hsl(210 40% 96.1%);
+}
+
+.actions button.danger {
+  border-color: hsl(0 84.2% 60.2% / 0.25);
+  background: hsl(0 84.2% 60.2% / 0.08);
+  color: hsl(0 72.2% 50.6%);
+}
+
+.metric-list {
+  display: grid;
+  gap: 10px;
+}
+
+.metric-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid hsl(214.3 31.8% 91.4%);
+  padding-bottom: 10px;
+  font-size: 14px;
+}
+
+.metric-list div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.metric-list span,
+.hint,
+small {
+  color: hsl(215.4 16.3% 46.9%);
+}
+
+.metric-list strong {
+  color: hsl(222.2 47.4% 11.2%);
+  font-weight: 600;
+}
+
+.model-process {
+  display: grid;
+  gap: 12px;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 14px;
+}
+
+.progress-row strong {
+  color: hsl(222.2 47.4% 11.2%);
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(210 40% 96.1%);
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(222.2 47.4% 11.2%);
+}
+
+.sample-list {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.sample-row,
+.sample-empty {
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 8px;
+  padding: 10px;
+  background: hsl(210 40% 98%);
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.sample-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+}
+
+.sample-row strong {
+  grid-row: span 3;
+  color: hsl(222.2 47.4% 11.2%);
+}
+
+.result-empty,
+.admin-ok,
+.admin-watch,
+.admin-alert {
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.result-empty,
+.admin-ok {
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  background: hsl(210 40% 98%);
+  color: hsl(215.4 16.3% 46.9%);
+}
+
+.admin-watch {
+  border: 1px solid hsl(45 93% 47% / 0.28);
+  background: hsl(48 96% 53% / 0.12);
+  color: hsl(31 92% 33%);
+}
+
+.admin-alert {
+  border: 1px solid hsl(0 84.2% 60.2% / 0.28);
+  background: hsl(0 84.2% 60.2% / 0.09);
+  color: hsl(0 72.2% 50.6%);
+}
+
+.result-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.result-box.low {
+  border: 1px solid hsl(142 76% 36% / 0.24);
+  background: hsl(142 76% 36% / 0.09);
+  color: hsl(142 71% 29%);
+}
+
+.result-box.medium {
+  border: 1px solid hsl(45 93% 47% / 0.28);
+  background: hsl(48 96% 53% / 0.12);
+  color: hsl(31 92% 33%);
+}
+
+.result-box.high {
+  border: 1px solid hsl(0 84.2% 60.2% / 0.28);
+  background: hsl(0 84.2% 60.2% / 0.09);
+  color: hsl(0 72.2% 50.6%);
+}
+
+.score {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  place-items: center;
+  border-radius: 10px;
+  background: hsl(0 0% 100% / 0.75);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.result-box p {
+  margin: 4px 0;
+}
+
+.chart-card {
+  margin-top: 16px;
+}
+
+.bar-chart {
+  display: flex;
+  min-height: 150px;
+  align-items: end;
+  gap: 4px;
+  border: 1px solid hsl(214.3 31.8% 91.4%);
+  border-radius: 8px;
+  padding: 12px;
+  background: hsl(210 40% 98%);
+  overflow-x: auto;
+}
+
+.bar-chart:empty::before {
+  content: '提交一次输入后显示节奏图。';
+  align-self: center;
+  color: hsl(215.4 16.3% 46.9%);
+  font-size: 14px;
+}
+
+.bar-chart span {
+  width: 8px;
+  min-width: 8px;
+  border-radius: 999px 999px 2px 2px;
+  background: hsl(222.2 47.4% 11.2%);
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .hero-panel,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    padding: 20px;
+  }
+}
