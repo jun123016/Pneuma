@@ -16,7 +16,7 @@ export interface TypingSession {
 }
 
 export interface FeatureVector {
-  /** 按键名 → 本次会话中该键的所有 dwell 时长（ms） */
+  /** key name -> all dwell times for this session, in milliseconds. */
   perKeyDwell: Record<string, number[]>
   dwellTimes: number[]
   flightTimes: number[]
@@ -25,7 +25,6 @@ export interface FeatureVector {
   totalDuration: number
 }
 
-/** 单个按键的跨会话统计 */
 export interface KeyStats {
   mean: number
   std: number
@@ -36,14 +35,12 @@ export interface UserTypingModel {
   userId: string
   sessionCount: number
   totalKeystrokes: number
-  /** 每个按键名对应的 dwell 时长分布（从多次自由输入中积累） */
+  /** Dwell-time distribution for each key accumulated from free typing. */
   perKeyDwell: Record<string, KeyStats>
   globalFlightMean: number
   globalFlightStd: number
-  /** 退格率 (backspaceCount / keyCount) 的跨会话均值与标准差；旧模型中可能缺失 */
   backspaceRateMean?: number
   backspaceRateStd?: number
-  /** sessionCount >= MIN_SESSIONS 时为 true */
   isReady: boolean
   createdAt: number
   updatedAt: number
@@ -52,7 +49,7 @@ export interface UserTypingModel {
 export interface TypingSample {
   id: string
   userId: string
-  /** 前 40 字符预览，仅供展示 */
+  /** First 40 characters only, for display. */
   inputPreview: string
   createdAt: number
   featureVector: FeatureVector
@@ -60,15 +57,43 @@ export interface TypingSample {
 
 export type RiskLevel = 'low' | 'medium' | 'high'
 
+export type VerificationComponent = 'dwell' | 'flight' | 'backspace'
+
+export interface VerificationComponentContribution {
+  component: VerificationComponent
+  z: number
+  weight: number
+  weightedZ: number
+}
+
+export interface VerificationKeyContribution {
+  key: string
+  sessionMean: number
+  modelMean: number
+  modelStd: number
+  count: number
+  z: number
+  weight: number
+  weightedZ: number
+  weightShare: number
+  contributionShare: number
+}
+
+export interface VerificationBreakdown {
+  compositeZ: number
+  componentContributions: VerificationComponentContribution[]
+  keyContributions: VerificationKeyContribution[]
+}
+
 export interface VerificationResult {
   userId: string
   score: number
   dwellZ: number
   flightZ: number
   backspaceZ: number
-  /** 本次与模型成功匹配的按键数 */
   coveredKeys: number
   riskLevel: RiskLevel
   passed: boolean
   message: string
+  breakdown: VerificationBreakdown
 }
